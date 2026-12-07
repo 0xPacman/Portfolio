@@ -1,17 +1,7 @@
-import type { Metadata } from 'next'
 import { Contact } from '@/components/sections/Contact'
+import { sectionMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
-  title: 'Contact',
-  description:
-    'Get in touch with Ahmed Jadani — cloud infrastructure engineer open to collaboration and consultation. GitHub, LinkedIn, WhatsApp, email.',
-  alternates: { canonical: '/contact/' },
-  openGraph: {
-    title: 'Contact | Ahmed Jadani',
-    description: 'Open to collaboration and consultation.',
-    url: 'https://0xpacman.com/contact/',
-  },
-}
+export const metadata = sectionMetadata('contact')
 
 export default function ContactPage() {
   return (

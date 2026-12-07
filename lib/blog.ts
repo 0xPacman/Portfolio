@@ -16,6 +16,7 @@ export interface PostMeta {
   title: string
   description: string
   date: string
+  updated?: string
   tags: string[]
   locale: Locale
   authorNote?: string
@@ -66,18 +67,27 @@ function addHeadingIds(html: string): string {
   })
 }
 
-function readMeta(file: string, locale: Locale): PostMeta {
-  const raw = fs.readFileSync(file, 'utf8')
-  const { data } = matter(raw)
+function postMetadata(slug: string, locale: Locale, data: matter.GrayMatterFile<string>['data']): PostMeta {
   return {
-    slug: path.basename(file).replace(/\.md$/, ''),
+    slug,
     title: data.title ?? '',
     description: data.description ?? '',
     date: data.date ?? '',
+    updated: typeof data.updated === 'string' ? data.updated : undefined,
     tags: data.tags ?? [],
     locale,
     authorNote: typeof data.authorNote === 'string' ? data.authorNote : undefined,
   }
+}
+
+function readMeta(file: string, locale: Locale): PostMeta {
+  const { data } = matter(fs.readFileSync(file, 'utf8'))
+  return postMetadata(path.basename(file, '.md'), locale, data)
+}
+
+export function getPostMeta(slug: string, locale: Locale): PostMeta | null {
+  const file = path.join(dirFor(locale), `${slug}.md`)
+  return fs.existsSync(file) ? readMeta(file, locale) : null
 }
 
 export function getAllPosts(locale: Locale = 'en'): PostMeta[] {
@@ -100,15 +110,7 @@ export function getPost(
   const { data, content } = matter(raw)
   const html = addHeadingIds(marked.parse(content) as string)
   return {
-    meta: {
-      slug,
-      title: data.title ?? '',
-      description: data.description ?? '',
-      date: data.date ?? '',
-      tags: data.tags ?? [],
-      locale,
-      authorNote: typeof data.authorNote === 'string' ? data.authorNote : undefined,
-    },
+    meta: postMetadata(slug, locale, data),
     html,
     toc: extractToc(content),
   }
@@ -122,4 +124,18 @@ export function getTranslation(
   const other: Locale = locale === 'en' ? 'ar' : 'en'
   const file = path.join(dirFor(other), `${slug}.md`)
   return fs.existsSync(file) ? { slug, locale: other } : null
+}
+
+export function articlePath(slug: string, locale: Locale): string {
+  return locale === 'ar' ? `/blog/ar/${slug}/` : `/blog/${slug}/`
+}
+
+export function articleLanguage(locale: Locale) {
+  return locale === 'ar' ? 'ar-MA' : 'en'
+}
+
+export function articleAlternates(slug: string, locale: Locale) {
+  if (!getTranslation(slug, locale)) return undefined
+  const english = articlePath(slug, 'en')
+  return { en: english, 'ar-MA': articlePath(slug, 'ar'), 'x-default': english }
 }

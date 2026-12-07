@@ -1,17 +1,7 @@
-import type { Metadata } from 'next'
 import { Skills } from '@/components/sections/Skills'
+import { sectionMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
-  title: 'Skills',
-  description:
-    'Technical skills of Ahmed Jadani — VMware, OpenStack, private cloud architecture, Ansible and Python automation, Linux, and enterprise infrastructure.',
-  alternates: { canonical: '/skills/' },
-  openGraph: {
-    title: 'Skills | Ahmed Jadani',
-    description: 'VMware, OpenStack, private cloud, automation, Linux, and enterprise infrastructure.',
-    url: 'https://0xpacman.com/skills/',
-  },
-}
+export const metadata = sectionMetadata('skills')
 
 export default function SkillsPage() {
   return (

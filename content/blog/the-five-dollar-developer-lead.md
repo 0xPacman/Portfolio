@@ -1,6 +1,6 @@
 ---
 title: "The $5 Developer Lead: When a Job Offer Becomes an Attack Surface"
-description: "A WhatsApp recruitment message led me to investigate a matching GitHub solicitation and a malicious npm advisory. Here is what I could verify, what remains uncertain, and how developers can protect themselves."
+description: "A WhatsApp developer job offer led to a matching GitHub solicitation and a malicious npm advisory. See what I verified and how to vet take-home assignments."
 date: "2026-11-10"
 tags: ["security", "osint", "supply-chain", "social-engineering"]
 ---

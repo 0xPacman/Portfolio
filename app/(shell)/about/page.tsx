@@ -1,13 +1,16 @@
-'use client'
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { sectionPages } from '@/lib/site'
 
-import React from 'react'
-import { useRouter } from 'next/navigation'
+export const metadata: Metadata = {
+  alternates: { canonical: sectionPages.home.path },
+}
 
-/** /about is the homepage — redirect for consistency. */
 export default function AboutRedirect() {
-  const router = useRouter()
-  React.useEffect(() => {
-    router.replace('/')
-  }, [router])
-  return null
+  return (
+    <div className="page-container page-content">
+      <meta httpEquiv="refresh" content={`0;url=${sectionPages.home.path}`} />
+      <Link href={sectionPages.home.path}>Go to the homepage</Link>
+    </div>
+  )
 }

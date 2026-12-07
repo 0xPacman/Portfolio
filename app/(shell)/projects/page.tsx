@@ -1,17 +1,7 @@
-import type { Metadata } from 'next'
 import { Projects } from '@/components/sections/Projects'
+import { sectionMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
-  title: 'Projects',
-  description:
-    'Projects by Ahmed Jadani (0xPacman) — infrastructure tooling, web apps, security utilities, and open-source experiments.',
-  alternates: { canonical: '/projects/' },
-  openGraph: {
-    title: 'Projects | Ahmed Jadani',
-    description: 'Infrastructure tooling, web apps, security utilities, and open-source experiments.',
-    url: 'https://0xpacman.com/projects/',
-  },
-}
+export const metadata = sectionMetadata('projects')
 
 export default function ProjectsPage() {
   return (

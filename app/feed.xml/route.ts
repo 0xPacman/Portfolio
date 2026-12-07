@@ -1,11 +1,10 @@
-import { getAllPosts, getPost } from '@/lib/blog'
+import { articlePath, getAllPosts, getPost } from '@/lib/blog'
+import { absoluteUrl, AUTHOR_NAME, sectionPages, SITE_URL } from '@/lib/site'
 
 export const dynamic = 'force-static'
 
-const BASE = 'https://0xpacman.com'
-
-function escapeXml(s: string): string {
-  return s
+function escapeXml(value: string): string {
+  return value
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -13,22 +12,26 @@ function escapeXml(s: string): string {
 }
 
 export function GET() {
-  const items = getAllPosts()
-    .map((m) => {
-      const post = getPost(m.slug)
-      const url = `${BASE}/blog/${m.slug}/`
-      // feed readers need absolute asset URLs
-      const html = post?.html.replace(/(src|href)="\//g, `$1="${BASE}/`) ?? ''
-      const categories = m.tags
-        .map((t) => `      <category>${escapeXml(t)}</category>`)
+  const items = getAllPosts('en')
+    .map((meta) => {
+      const post = getPost(meta.slug, meta.locale)
+      const url = escapeXml(absoluteUrl(articlePath(meta.slug, meta.locale)))
+      const html = post?.html
+        .replace(/(src|href)="\/(?!\/)/g, `$1="${SITE_URL}/`)
+        .replaceAll(']]>', ']]]]><![CDATA[>') ?? ''
+      const categories = meta.tags
+        .map((tag) => `      <category>${escapeXml(tag)}</category>`)
         .join('\n')
+      const published = new Date(meta.date)
+      const pubDate = Number.isNaN(published.getTime())
+        ? ''
+        : `      <pubDate>${published.toUTCString()}</pubDate>\n`
 
       return `    <item>
-      <title>${escapeXml(m.title)}</title>
+      <title>${escapeXml(meta.title)}</title>
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
-      <pubDate>${new Date(m.date).toUTCString()}</pubDate>
-      <description>${escapeXml(m.description)}</description>
+${pubDate}      <description>${escapeXml(meta.description)}</description>
 ${categories}
       <content:encoded><![CDATA[${html}]]></content:encoded>
     </item>`
@@ -38,12 +41,11 @@ ${categories}
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Ahmed Jadani | Blog</title>
-    <link>${BASE}</link>
-    <atom:link href="${BASE}/feed.xml" rel="self" type="application/rss+xml"/>
+    <title>${escapeXml(AUTHOR_NAME)} | Blog</title>
+    <link>${absoluteUrl(sectionPages.blog.path)}</link>
+    <atom:link href="${absoluteUrl('/feed.xml')}" rel="self" type="application/rss+xml"/>
     <description>Infrastructure, automation, private cloud, and the occasional rabbit hole.</description>
     <language>en-us</language>
-    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${items}
   </channel>
 </rss>`

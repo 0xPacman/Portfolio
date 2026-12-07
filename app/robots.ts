@@ -1,4 +1,5 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next'
+import { absoluteUrl } from '@/lib/site'
 
 export const dynamic = 'force-static'
 export const revalidate = false
@@ -9,6 +10,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://0xpacman.com/sitemap.xml',
+    sitemap: absoluteUrl('/sitemap.xml'),
   }
 }
