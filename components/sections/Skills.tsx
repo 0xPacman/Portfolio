@@ -46,6 +46,11 @@ const groups: SkillGroup[] = [
           "OOP design patterns, STL containers, smart pointers. Developed desktop applications including AD Manager.",
       },
       {
+        name: "Rust",
+        details:
+          "Systems programming with ownership, borrowing, pattern matching, and explicit error handling.",
+      },
+      {
         name: "Python",
         details:
           "Scripting & automation, REST API integrations, infrastructure tooling. OpenStack SDK, VMware pyvmomi, Ansible modules, and security PoCs.",
