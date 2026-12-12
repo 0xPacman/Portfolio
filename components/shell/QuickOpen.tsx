@@ -2,10 +2,11 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight, FileText, PanelsTopLeft, Search } from "lucide-react";
+import { ArrowUpRight, FileText, FolderOpen, PanelsTopLeft, Search } from "lucide-react";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { handleFinderShortcut, PUBLIC_WINDOWS, TOGGLE_FINDER } from "@/lib/window-shortcuts";
+import { selectedWork } from "@/lib/selected-work";
 
 type Article = { title: string; href: string; locale: string; tags: string[] };
 
@@ -42,15 +43,28 @@ export function QuickOpen({ articles }: { articles: Article[] }) {
       </DialogTrigger>
       <DialogContent className="quick-open w-[calc(100%-2rem)] gap-0 overflow-hidden rounded-none bg-popover p-0 font-mono sm:rounded-none">
         <DialogTitle className="sr-only">Search portfolio</DialogTitle>
-        <DialogDescription className="sr-only">Find a window or article by name or topic.</DialogDescription>
-        <Command label="Find a window or article" loop>
-          <CommandInput placeholder="Find a window or article…" />
+        <DialogDescription className="sr-only">Find a section, featured project or article by name or topic.</DialogDescription>
+        <Command label="Search portfolio" loop>
+          <CommandInput placeholder="Search portfolio…" />
           <CommandList>
             <CommandEmpty>No matches. Try a section name or topic.</CommandEmpty>
             <CommandGroup heading="Windows">
               {PUBLIC_WINDOWS.map((tab, index) => (
                 <CommandItem key={tab.id} value={tab.label} onSelect={() => go(tab.href)}>
                   <PanelsTopLeft aria-hidden="true" /><span>{tab.label}</span><small className="ml-auto">Alt {index + 1}</small>
+                </CommandItem>
+              ))}
+            </CommandGroup>
+            <CommandGroup heading="Selected work">
+              {selectedWork.map(project => (
+                <CommandItem
+                  key={project.slug}
+                  value={project.title}
+                  keywords={[project.category, ...project.stack]}
+                  onSelect={() => go(`/projects/#${project.slug}`)}
+                >
+                  <FolderOpen aria-hidden="true" />
+                  <span>{project.title}</span>
                 </CommandItem>
               ))}
             </CommandGroup>

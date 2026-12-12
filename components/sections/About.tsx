@@ -1,11 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, MapPin, Terminal } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, MapPin, Terminal } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/brand-icons";
+import { articlePath, getAllPosts } from "@/lib/blog";
 import { FeaturedWork } from "./FeaturedWork";
 import styles from "./home.module.css";
 
 export function About() {
+  const [latest] = getAllPosts("en");
+
   return (
     <div className={styles.home}>
       <section className={styles.hero} aria-labelledby="intro-heading">
@@ -24,7 +27,7 @@ export function About() {
               src="/media/PDP.png"
               alt="Portrait of Ahmed Jadani"
               fill
-              priority
+              preload
               sizes="(max-width: 599px) 30vw, (max-width: 1023px) 35vw, 360px"
               className={styles.photo}
             />
@@ -60,11 +63,26 @@ export function About() {
         </div>
       </section>
 
+      {latest && (
+        <Link href={articlePath(latest.slug, latest.locale)} className={styles.latest}>
+          <span className={styles.latestLabel}>
+            <BookOpen size={16} aria-hidden="true" /> Latest post
+          </span>
+          <span className={styles.latestTitle}>{latest.title}</span>
+          <time dateTime={latest.date}>
+            {new Date(latest.date).toLocaleDateString("en-GB", {
+              day: "2-digit", month: "short", year: "numeric", timeZone: "UTC",
+            })}
+          </time>
+          <ArrowRight className={styles.rowArrow} size={18} aria-hidden="true" />
+        </Link>
+      )}
+
       <section className={styles.section} aria-labelledby="work-heading">
         <div className={styles.sectionHeader}>
           <h2 id="work-heading">Selected work</h2>
-          <Link href="/projects/" className={styles.textLink}>
-            All projects <ArrowRight size={14} aria-hidden="true" />
+          <Link href="/projects/#project-directory" className={styles.textLink}>
+            Project directory <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </div>
         <FeaturedWork />

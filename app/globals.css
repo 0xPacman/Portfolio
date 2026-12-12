@@ -367,7 +367,7 @@ body,
     outline-color: hsl(var(--primary));
   }
   .tmux-window-number {
-    @apply opacity-70;
+    @apply hidden opacity-70 min-[400px]:inline;
   }
   .tmux-window-marker {
     @apply hidden w-[1ch] md:inline-block;
@@ -376,7 +376,7 @@ body,
     @apply col-start-2 row-start-1 mx-2 flex min-h-11 min-w-11 items-center justify-center gap-2 px-2 text-xs text-muted-foreground hover:text-primary md:ml-auto md:mr-4;
   }
   .tmux-search kbd {
-    @apply ml-1 hidden border px-1.5 py-0.5 text-[10px] sm:inline;
+    @apply ml-1 hidden border px-1.5 py-0.5 text-[10px] sm:inline md:hidden min-[875px]:inline;
   }
   .quick-open [cmdk-input-wrapper] {
     @apply border-border pl-4 pr-12;
