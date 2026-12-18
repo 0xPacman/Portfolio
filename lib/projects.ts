@@ -2,6 +2,7 @@ export interface ProjectLink {
   demo?: string | null;
   visit?: string | null;
   github?: string | null;
+  googlePlay?: string;
   visitLabel?: string;
   contactEmail?: string | null;
 }
@@ -18,6 +19,23 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    title: "Volt",
+    slug: "volt",
+    category: "Mobile",
+    status: "closed testing",
+    description:
+      "An Android battery monitor that shows how fast your phone charges. Watch battery power and temperature change in real time, then compare sessions across chargers and cables.",
+    tech: ["Android", "Java", "BatteryManager"],
+    links: {
+      googlePlay: "https://play.google.com/store/apps/details?id=com.pac.volt",
+    },
+    features: [
+      "Live charts for battery power, current, voltage and temperature",
+      "Up to 24 hours of readings stored on the device",
+      "Average and peak battery power for each charging session",
+    ],
+  },
   {
     title: "Brainful",
     slug: "brainful",

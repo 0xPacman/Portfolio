@@ -2,14 +2,20 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, ChevronDown, FolderOpen } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  ChevronDown,
+  FolderOpen,
+  LockKeyhole,
+} from "lucide-react";
 import { GithubIcon } from "@/components/ui/brand-icons";
 import { projects } from "@/lib/projects";
 import { selectedWork } from "@/lib/selected-work";
 import { FeaturedWork } from "./FeaturedWork";
 import styles from "./Directories.module.css";
 
-const categories = ["All", "Enterprise", "Tools", "Web"] as const;
+const categories = ["All", "Enterprise", "Tools", "Web", "Mobile"] as const;
 const directory = projects.filter(
   (project) => !selectedWork.some((featured) => featured.slug === project.slug),
 );
@@ -109,6 +115,26 @@ export function Projects() {
                   ))}
                 </ul>
                 <div className={styles.projectActions}>
+                  {project.links.googlePlay &&
+                    (project.status === "live" ? (
+                      <a
+                        className="text-link"
+                        href={project.links.googlePlay}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Google Play <ArrowUpRight size={15} aria-hidden />
+                      </a>
+                    ) : (
+                      <span
+                        role="link"
+                        aria-disabled="true"
+                        className="inline-flex min-h-11 cursor-not-allowed items-center gap-2 text-sm text-muted-foreground"
+                      >
+                        <LockKeyhole size={14} aria-hidden />
+                        Google Play · Coming soon
+                      </span>
+                    ))}
                   {project.links.demo && (
                     <a
                       className="text-link"
@@ -144,6 +170,7 @@ export function Projects() {
                   )}
                   {!project.links.demo &&
                     !project.links.github &&
+                    !project.links.googlePlay &&
                     !project.links.visit && (
                       <Link href="/contact/" className="text-link">
                         Discuss similar work{" "}

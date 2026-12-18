@@ -518,8 +518,12 @@
   .toolBar > .meta {
     margin: 0 0 0.4rem 0.7rem;
   }
+  .filters {
+    width: 100%;
+  }
   .filter {
-    padding-inline: 0.6rem;
+    flex: 1 0 auto;
+    padding-inline: 0.25rem;
   }
   .channelIcon {
     width: 2rem;
