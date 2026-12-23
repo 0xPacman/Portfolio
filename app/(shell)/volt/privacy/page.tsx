@@ -35,6 +35,15 @@ const sections = [
     ),
   },
   {
+    id: 'home-screen-widget',
+    text: 'Home screen widget',
+    body: (
+      <p>
+        If you add the widget, Volt also reads battery information when the app is off screen. Live updates are on by default. A foreground service checks the readings every two seconds while the screen is on and unlocked, including when you use other apps. These widget readings stay on your phone and are not added to your battery history. You can turn off live updates in Volt settings to use periodic updates instead. Removing the last widget stops the service.
+      </p>
+    ),
+  },
+  {
     id: 'storage-and-deletion',
     text: 'Storage and deletion',
     body: (
@@ -85,7 +94,7 @@ export default function VoltPrivacyPage() {
         <h1 id="policy-title">{title}</h1>
         <div className={styles.byline}>
           <Link href={sectionPages.home.path}>{AUTHOR_NAME}</Link>
-          <time dateTime="2026-12-18">18 December 2026</time>
+          <time dateTime="2026-12-23">23 December 2026</time>
         </div>
       </header>
       <div className={styles.readingLayout}>
